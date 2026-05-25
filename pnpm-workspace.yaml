@@ -2,5 +2,6 @@ packages:
   - 'apps/*'
   - 'packages/*'
 allowBuilds:
-  '@nestjs/core': set this to true or false
+  '@nestjs/core': false
+  bcrypt: false
   unrs-resolver: set this to true or false
