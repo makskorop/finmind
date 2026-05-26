@@ -1,0 +1,93 @@
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import * as bcrypt from 'bcrypt';
+import { Repository } from 'typeorm';
+import { toUserPublic } from '../../common/mappers/entity.mapper';
+import { computeHourlyRate } from '../../common/utils/hourly-rate.util';
+import { toDecimalString } from '../../common/utils/decimal.util';
+import { User } from '../../entities/user.entity';
+import { RecurringExpense } from '../../entities/recurring-expense.entity';
+import { CompleteOnboardingDto } from './dto/complete-onboarding.dto';
+import { RegisterDto } from './dto/register.dto';
+
+@Injectable()
+export class UsersService {
+  constructor(
+    @InjectRepository(User)
+    private readonly usersRepository: Repository<User>,
+    @InjectRepository(RecurringExpense)
+    private readonly recurringExpensesRepository: Repository<RecurringExpense>,
+  ) {}
+
+  async register(dto: RegisterDto) {
+    const passwordHash = await bcrypt.hash(dto.password, 10);
+    const user = this.usersRepository.create({
+      email: dto.email,
+      passwordHash,
+      fullName: dto.fullName,
+    });
+    const saved = await this.usersRepository.save(user);
+    return toUserPublic(saved);
+  }
+
+  async findById(userId: string) {
+    const user = await this.usersRepository.findOne({ where: { id: userId } });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    return user;
+  }
+
+  async getProfile(userId: string) {
+    const user = await this.findById(userId);
+    return toUserPublic(user);
+  }
+
+  async completeOnboarding(userId: string, dto: CompleteOnboardingDto) {
+    const user = await this.findById(userId);
+
+    let hourlyRate = dto.hourlyRate;
+    if (hourlyRate == null) {
+      if (dto.workDaysPerMonth == null || dto.hoursPerDay == null) {
+        throw new BadRequestException(
+          'Provide hourlyRate or both workDaysPerMonth and hoursPerDay',
+        );
+      }
+      hourlyRate = computeHourlyRate(
+        dto.monthlyIncome,
+        dto.workDaysPerMonth,
+        dto.hoursPerDay,
+      );
+    }
+
+    if (hourlyRate <= 0) {
+      throw new BadRequestException('Hourly rate must be greater than zero');
+    }
+
+    user.monthlyIncome = toDecimalString(dto.monthlyIncome);
+    user.savingsGoal = toDecimalString(dto.savingsGoal);
+    user.hourlyRate = toDecimalString(hourlyRate);
+
+    await this.usersRepository.save(user);
+
+    await this.recurringExpensesRepository.delete({ userId });
+
+    if (dto.recurringExpenses.length > 0) {
+      const expenses = dto.recurringExpenses.map((expense) =>
+        this.recurringExpensesRepository.create({
+          userId,
+          name: expense.name,
+          category: expense.category,
+          monthlyAmount: toDecimalString(expense.monthlyAmount),
+        }),
+      );
+      await this.recurringExpensesRepository.save(expenses);
+    }
+
+    return toUserPublic(user);
+  }
+}
