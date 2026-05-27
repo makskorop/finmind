@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -24,6 +25,17 @@ export class UsersService {
   ) {}
 
   async register(dto: RegisterDto) {
+    const existing = await this.usersRepository.findOne({
+      where: { email: dto.email },
+    });
+
+    if (existing) {
+      throw new ConflictException({
+        code: 'EMAIL_TAKEN',
+        message: 'Email already registered',
+      });
+    }
+
     const passwordHash = await bcrypt.hash(dto.password, 10);
     const user = this.usersRepository.create({
       email: dto.email,
@@ -32,6 +44,31 @@ export class UsersService {
     });
     const saved = await this.usersRepository.save(user);
     return toUserPublic(saved);
+  }
+
+  async findByEmail(email: string) {
+    return this.usersRepository.findOne({ where: { email } });
+  }
+
+  async validateCredentials(email: string, password: string) {
+    const user = await this.findByEmail(email);
+    if (!user) {
+      return null;
+    }
+
+    const isValid = await bcrypt.compare(password, user.passwordHash);
+    if (!isValid) {
+      return null;
+    }
+
+    return user;
+  }
+
+  async updateRefreshTokenHash(
+    userId: string,
+    refreshTokenHash: string | null,
+  ) {
+    await this.usersRepository.update({ id: userId }, { refreshTokenHash });
   }
 
   async findById(userId: string) {

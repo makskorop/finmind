@@ -1,0 +1,147 @@
+.auth-shell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  padding: 32px 20px;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  background: var(--bg);
+}
+
+.auth-card h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.auth-card p {
+  margin-bottom: 16px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.auth-field label {
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.auth-field input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text-h);
+  background: var(--bg);
+}
+
+.auth-field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.auth-error {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 0;
+}
+
+.auth-submit {
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-footer {
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.auth-footer a {
+  color: var(--accent);
+}
+
+.auth-hint {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.auth-status {
+  padding: 48px 20px;
+}
+
+.app-page {
+  width: 100%;
+  padding: 24px;
+  text-align: left;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.app-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.app-nav a {
+  color: var(--accent);
+}
+
+.app-user {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.app-user button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.app-placeholder {
+  color: var(--text);
+}

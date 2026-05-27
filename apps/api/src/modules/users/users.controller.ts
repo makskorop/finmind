@@ -1,25 +1,20 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { UserId } from '../../common/decorators/user-id.decorator';
 import { CompleteOnboardingDto } from './dto/complete-onboarding.dto';
-import { RegisterDto } from './dto/register.dto';
 import { UsersService } from './users.service';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @Post('register')
-  register(@Body() dto: RegisterDto) {
-    return this.usersService.register(dto);
-  }
-
-  @Get(':userId/profile')
-  getProfile(@Param('userId') userId: string) {
+  @Get('me')
+  getProfile(@UserId() userId: string) {
     return this.usersService.getProfile(userId);
   }
 
-  @Post(':userId/onboarding')
+  @Post('me/onboarding')
   completeOnboarding(
-    @Param('userId') userId: string,
+    @UserId() userId: string,
     @Body() dto: CompleteOnboardingDto,
   ) {
     return this.usersService.completeOnboarding(userId, dto);
