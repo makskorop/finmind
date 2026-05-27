@@ -11,10 +11,10 @@ alwaysApply: true
 ```
 /
 ├── apps/
-│   ├── frontend/     # React app
-│   └── backend/      # NestJS app
+│   ├── web/     # React app
+│   └── api/      # NestJS app
 ├── packages/
-│   └── shared/       # Shared types, DTOs, constants, utils
+│   └── shared-types/       # Shared types, DTOs, constants, utils
 │       ├── src/
 │       │   ├── types/
 │       │   ├── dto/

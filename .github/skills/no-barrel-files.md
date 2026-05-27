@@ -13,9 +13,9 @@ This rule does **not** apply to `packages/shared-types`, `libs/shared`, or any s
 
 ```ts
 // apps/web/src/features/auth/index.ts  ← DO NOT CREATE
-export { LoginForm } from './LoginForm';
-export { useAuth } from './useAuth';
-export { authStore } from './authStore';
+export { LoginForm } from './login-form';
+export { useAuth } from './use-auth';
+export { authStore } from './auth-store';
 ```
 
 ```ts
@@ -35,8 +35,8 @@ import { UsersService } from '../users';
 
 ```ts
 // ✅ Import directly from the source file
-import { LoginForm } from '@/features/auth/LoginForm';
-import { useAuth } from '@/features/auth/useAuth';
+import { LoginForm } from '@/features/auth/login-form';
+import { useAuth } from '@/features/auth/use-auth';
 ```
 
 ```ts
@@ -80,6 +80,6 @@ Configure `tsconfig.json` path aliases so direct imports stay readable:
 
 ```ts
 // ✅ Clean direct import with alias — no barrel needed
-import { LoginForm } from '@/features/auth/LoginForm';
-import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { LoginForm } from '@/features/auth/login-form';
+import { useCurrentUser } from '@/hooks/use-current-user';
 ```

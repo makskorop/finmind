@@ -12,8 +12,8 @@ alwaysApply: false
 
 ```
 features/auth/components/
-├── LoginForm.tsx
-└── LoginForm.test.tsx    ← same folder as the component
+├── login-form.tsx
+└── login-form.test.tsx    ← same folder as the component
 ```
 
 ### What to Test
@@ -25,10 +25,10 @@ features/auth/components/
 ### Component Test Template
 
 ```tsx
-// LoginForm.test.tsx
+// login-form.test.tsx
 import { render, screen, userEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import { LoginForm } from './LoginForm';
+import { LoginForm } from './login-form';
 
 describe('LoginForm', () => {
   it('submits credentials when form is filled and submitted', async () => {
@@ -56,9 +56,9 @@ describe('LoginForm', () => {
 ### Hook Tests
 
 ```ts
-// hooks/useCounter.test.ts
+// hooks/use-counter.test.ts
 import { renderHook, act } from '@testing-library/react';
-import { useCounter } from './useCounter';
+import { useCounter } from './use-counter';
 
 it('increments count', () => {
   const { result } = renderHook(() => useCounter());

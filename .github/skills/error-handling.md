@@ -104,7 +104,7 @@ try {
 ### API Error Handling with React Query
 
 ```ts
-// lib/apiClient.ts — axios instance that normalises errors
+// lib/api-client.ts — axios instance that normalises errors
 import axios from 'axios';
 import type { ApiError } from '@repo/shared';
 
@@ -123,7 +123,7 @@ apiClient.interceptors.response.use(
 ```
 
 ```tsx
-// features/users/components/UserList.tsx
+// features/users/components/user-list.tsx
 export function UserList() {
   const { data, error, isPending } = useUsersQuery();
 
