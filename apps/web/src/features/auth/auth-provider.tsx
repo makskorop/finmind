@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -10,24 +8,12 @@ import {
 } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { AuthResponseDto, SignInDto, SignUpDto, UserPublic } from '@finmind/shared-types';
+import { AuthContext, type AuthContextValue } from '@/features/auth/auth-context';
 import {
   apiClient,
   bootstrapSession,
   configureApiClient,
-} from '../lib/api-client';
-
-interface AuthContextValue {
-  accessToken: string | null;
-  user: UserPublic | null;
-  isBootstrapping: boolean;
-  isAuthenticated: boolean;
-  signIn: (dto: SignInDto) => Promise<AuthResponseDto>;
-  signUp: (dto: SignUpDto) => Promise<AuthResponseDto>;
-  logout: () => Promise<void>;
-  setUser: (user: UserPublic | null) => void;
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null);
+} from '@/lib/api-client';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -119,12 +105,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth(): AuthContextValue {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within AuthProvider');
-  }
-  return context;
 }

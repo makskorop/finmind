@@ -1,16 +1,21 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider } from './auth/AuthContext';
-import './index.css';
-import App from './App.tsx';
+import { App } from '@/app/app';
+import { Providers } from '@/app/providers';
+import '@/index.css';
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root');
+if (!rootElement) {
+  throw new Error('Root element #root not found');
+}
+
+createRoot(rootElement).render(
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
+      <Providers>
         <App />
-      </AuthProvider>
+      </Providers>
     </BrowserRouter>
   </StrictMode>,
 );
