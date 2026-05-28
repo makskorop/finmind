@@ -6,3 +6,20 @@ node_modules
 
 *.DS_Store
 
+.turbo
+
+.claude
+!*.claude/CLAUDE.md
+
+.agent
+!*.agent/AGENT.md
+
+.github
+!.github/workflows/*.yml
+
+.cursor
+!.cursor/rules/*.mdc
+
+.antigravity*
+
+.pnpm-store

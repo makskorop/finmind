@@ -1,4 +1,5 @@
 ---
+name: tailwind
 description: Tailwind CSS conventions — class organization, design tokens, CVA variants, responsive patterns, and anti-patterns to avoid.
 globs: apps/web/**/*.tsx,apps/web/**/*.ts,apps/web/**/*.css
 alwaysApply: false

@@ -1,4 +1,5 @@
 ---
+name: monorepo-imports
 description: Import conventions across the monorepo — workspace packages, cross-app imports, shared package usage.
 globs: apps/**/*.ts,apps/**/*.tsx,packages/**/*.ts
 alwaysApply: true

@@ -7,7 +7,7 @@ SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SRC_DIR")"
 
 # Визначаємо цільові директорії для кожного агента
-CURSOR_DEST="$ROOT_DIR/.cursor/rules"
+CURSOR_DEST="$ROOT_DIR/.cursor/skills"
 CLAUDE_DEST="$ROOT_DIR/.claude/skills"
 ANTIGRAVITY_DEST="$ROOT_DIR/.agent/skills"
 COPILOT_DEST="$ROOT_DIR/.github/skills"
@@ -31,17 +31,20 @@ for file in "$SRC_DIR"/*.md; do
 
     echo "  📄 Обробка скіла: $filename.md"
 
-    # 1. CursorAI: вимагає розширення .mdc всередині .cursor/rules/
-    cp "$file" "$CURSOR_DEST/$filename.mdc"
+    # 1. Створюємо піддиректорії для скіла
+    mkdir -p "$CURSOR_DEST/$filename" "$CLAUDE_DEST/$filename" "$ANTIGRAVITY_DEST/$filename" "$COPILOT_DEST/$filename"
 
-    # 2. Claude Code: копіюємо як .md
-    cp "$file" "$CLAUDE_DEST/$filename.md"
+    # 2. CursorAI: копіюємо як .md
+    cp "$file" "$CURSOR_DEST/$filename/SKILL.md"
 
-    # 3. Antigravity CLI: копіюємо як .md
-    cp "$file" "$ANTIGRAVITY_DEST/$filename.md"
+    # 3. Claude Code: копіюємо як .md
+    cp "$file" "$CLAUDE_DEST/$filename/SKILL.md"
 
-    # 4. GitHub Copilot: копіюємо як .md
-    cp "$file" "$COPILOT_DEST/$filename.md"
+    # 4. Antigravity CLI: копіюємо як .md
+    cp "$file" "$ANTIGRAVITY_DEST/$filename/SKILL.md"
+
+    # 5. GitHub Copilot: копіюємо як .md
+    cp "$file" "$COPILOT_DEST/$filename/SKILL.md"
 done
 
 if [ "$found_files" = true ]; then

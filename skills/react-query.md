@@ -1,4 +1,5 @@
 ---
+name: react-query
 description: React Query (TanStack Query) conventions — query keys, query/mutation structure, error handling, and caching patterns.
 globs: apps/web/**/*.ts,apps/web/**/*.tsx
 alwaysApply: false

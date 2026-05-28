@@ -19,4 +19,13 @@ export class UsersController {
   ) {
     return this.usersService.completeOnboarding(userId, dto);
   }
+
+  @Post('onboarding')
+  completeOnboardingAlias(
+    @UserId() userId: string,
+    @Body() dto: CompleteOnboardingDto,
+  ) {
+    return this.usersService.completeOnboarding(userId, dto);
+  }
 }
+

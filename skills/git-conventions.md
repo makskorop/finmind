@@ -1,4 +1,5 @@
 ---
+name: git-conventions
 description: Git commit message format and pull request conventions for the monorepo.
 globs: ""
 alwaysApply: true

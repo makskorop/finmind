@@ -1,4 +1,5 @@
 ---
+name: radix-ui
 description: Best practices for building design-system base components with Radix UI primitives.
 globs: apps/web/**/*.tsx,apps/web/**/*.ts
 alwaysApply: false

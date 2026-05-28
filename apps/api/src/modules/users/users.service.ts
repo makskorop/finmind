@@ -10,6 +10,10 @@ import { Repository } from 'typeorm';
 import { toUserPublic } from '../../common/mappers/entity.mapper';
 import { computeHourlyRate } from '../../common/utils/hourly-rate.util';
 import { toDecimalString } from '../../common/utils/decimal.util';
+import {
+  sumRecurringExpenses,
+  maxAllowedSavings,
+} from '@finmind/shared-types';
 import { User } from '../../entities/user.entity';
 import { RecurringExpense } from '../../entities/recurring-expense.entity';
 import { CompleteOnboardingDto } from './dto/complete-onboarding.dto';
@@ -86,6 +90,20 @@ export class UsersService {
 
   async completeOnboarding(userId: string, dto: CompleteOnboardingDto) {
     const user = await this.findById(userId);
+
+    if (parseFloat(user.hourlyRate) > 0) {
+      throw new ConflictException('Onboarding already completed');
+    }
+
+    const fixedTotal = sumRecurringExpenses(
+      dto.recurringExpenses.map((e) => ({ monthlyAmount: e.monthlyAmount })),
+    );
+
+    if (dto.savingsGoal > maxAllowedSavings(dto.monthlyIncome, fixedTotal)) {
+      throw new BadRequestException(
+        'Savings goal exceeds disposable income after fixed expenses',
+      );
+    }
 
     let hourlyRate = dto.hourlyRate;
     if (hourlyRate == null) {

@@ -1,4 +1,5 @@
 ---
+name: as-const-over-enum
 description: Prefer `as const` objects over TypeScript enums for all constant sets.
 globs: apps/**/*.ts,apps/**/*.tsx,packages/**/*.ts
 alwaysApply: true

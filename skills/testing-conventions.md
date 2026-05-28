@@ -1,4 +1,5 @@
 ---
+name: testing-conventions
 description: Testing conventions for React frontend (Vitest + Testing Library) and NestJS backend (Jest).
 globs: apps/**/*.spec.ts,apps/**/*.test.ts,apps/**/*.test.tsx,apps/**/*.spec.tsx
 alwaysApply: false

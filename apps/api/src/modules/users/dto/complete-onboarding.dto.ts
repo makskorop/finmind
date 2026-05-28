@@ -6,6 +6,7 @@ import {
   IsNumber,
   IsOptional,
   IsPositive,
+  Max,
   Min,
   ValidateIf,
   ValidateNested,
@@ -14,7 +15,7 @@ import { CreateRecurringExpenseDto } from '../../recurring-expenses/dto/create-r
 
 export class CompleteOnboardingDto {
   @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(0)
+  @IsPositive()
   monthlyIncome: number;
 
   @IsNumber({ maxDecimalPlaces: 2 })
@@ -31,12 +32,14 @@ export class CompleteOnboardingDto {
   @IsOptional()
   @IsInt()
   @Min(1)
+  @Max(31)
   workDaysPerMonth?: number;
 
   @ValidateIf((o: CompleteOnboardingDto) => !o.hourlyRate)
   @IsOptional()
-  @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(0.1)
+  @IsInt()
+  @Min(1)
+  @Max(24)
   hoursPerDay?: number;
 
   @IsArray()

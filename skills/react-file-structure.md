@@ -1,4 +1,5 @@
 ---
+name: react-file-structure
 description: Enforces React frontend file and folder structure conventions in the monorepo.
 globs: apps/web/**/*.ts,apps/web/**/*.tsx,apps/web/**/*.css
 alwaysApply: false

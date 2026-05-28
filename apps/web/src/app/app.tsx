@@ -5,6 +5,7 @@ import { SignInPage } from '@/features/auth/components/sign-in-page';
 import { SignUpPage } from '@/features/auth/components/sign-up-page';
 import { RequireAuth } from '@/features/auth/require-auth';
 import { RequireGuest } from '@/features/auth/require-guest';
+import { RequireIncompleteOnboarding } from '@/features/auth/require-incomplete-onboarding';
 import { RequireOnboarding } from '@/features/auth/require-onboarding';
 import { DashboardPage } from '@/features/dashboard/components/dashboard-page';
 import { OnboardingPage } from '@/features/onboarding/components/onboarding-page';
@@ -22,7 +23,9 @@ export function App() {
       </Route>
 
       <Route element={<RequireAuth />}>
-        <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route element={<RequireIncompleteOnboarding />}>
+          <Route path="/onboarding" element={<OnboardingPage />} />
+        </Route>
 
         <Route element={<RequireOnboarding />}>
           <Route element={<AppShell />}>
@@ -38,3 +41,4 @@ export function App() {
     </Routes>
   );
 }
+

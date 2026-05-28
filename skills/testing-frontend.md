@@ -1,4 +1,5 @@
 ---
+name: testing-frontend
 description: Frontend testing conventions — Vitest, React Testing Library, MSW, and test factory patterns.
 globs: apps/web/**/*.test.ts,apps/web/**/*.test.tsx
 alwaysApply: false

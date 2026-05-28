@@ -1,4 +1,5 @@
 ---
+name: file-naming
 description: Kebab-case file naming convention for all source files and folders across the monorepo.
 globs: apps/**/*,packages/**/*
 alwaysApply: true

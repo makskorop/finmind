@@ -1,4 +1,5 @@
 ---
+name: react-forms
 description: Form conventions — react-hook-form with Zod validation, shared schemas, and API error integration.
 globs: apps/web/**/*.tsx,apps/web/**/*.ts,packages/shared-types/**/*.ts
 alwaysApply: false
