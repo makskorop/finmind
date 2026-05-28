@@ -18,8 +18,9 @@ export class CreateTransactionDto {
   @MaxLength(255)
   name: string;
 
-  @IsEnum(TransactionCategory)
-  category: TransactionCategory;
+  @IsString()
+  @MaxLength(255)
+  category: string;
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()

@@ -15,6 +15,7 @@ import {
 import { Transaction } from '../../entities/transaction.entity';
 import { UsersService } from '../users/users.service';
 import { CreateTransactionDto } from './dto/create-transaction.dto';
+import { GetTransactionsQueryDto } from './dto/get-transactions.dto';
 import { UpdateTransactionDto } from './dto/update-transaction.dto';
 
 @Injectable()
@@ -25,11 +26,29 @@ export class TransactionsService {
     private readonly usersService: UsersService,
   ) {}
 
-  async findAll(userId: string) {
-    const items = await this.transactionsRepository.find({
-      where: { userId },
-      order: { date: 'DESC', createdAt: 'DESC' },
-    });
+  async findAll(userId: string, query?: GetTransactionsQueryDto) {
+    const qb = this.transactionsRepository.createQueryBuilder('transaction')
+      .where('transaction.userId = :userId', { userId })
+      .orderBy('transaction.date', 'DESC')
+      .addOrderBy('transaction.createdAt', 'DESC');
+
+    if (query?.type) {
+      qb.andWhere('transaction.type = :type', { type: query.type });
+    }
+
+    if (query?.startDate) {
+      qb.andWhere('transaction.date >= :startDate', { startDate: query.startDate });
+    }
+
+    if (query?.endDate) {
+      qb.andWhere('transaction.date <= :endDate', { endDate: query.endDate });
+    }
+
+    if (query?.categories && query.categories.length > 0) {
+      qb.andWhere('transaction.category IN (:...categories)', { categories: query.categories });
+    }
+
+    const items = await qb.getMany();
     return items.map(toTransaction);
   }
 

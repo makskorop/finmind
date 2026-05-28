@@ -29,12 +29,8 @@ export class Transaction {
   @Column()
   name: string;
 
-  @Column({
-    type: 'enum',
-    enum: TransactionCategory,
-    enumName: 'transaction_category_enum',
-  })
-  category: TransactionCategory;
+  @Column({ type: 'varchar', length: 255 })
+  category: string;
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   amount: string;

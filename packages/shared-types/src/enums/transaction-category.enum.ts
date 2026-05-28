@@ -9,4 +9,6 @@ export const TransactionCategory = {
 } as const;
 
 export type TransactionCategory =
-  (typeof TransactionCategory)[keyof typeof TransactionCategory];
+  | (typeof TransactionCategory)[keyof typeof TransactionCategory]
+  | (string & {});
+

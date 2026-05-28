@@ -21,8 +21,9 @@ export class UpdateTransactionDto {
   name?: string;
 
   @IsOptional()
-  @IsEnum(TransactionCategory)
-  category?: TransactionCategory;
+  @IsString()
+  @MaxLength(255)
+  category?: string;
 
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 2 })

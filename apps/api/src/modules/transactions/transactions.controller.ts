@@ -6,9 +6,11 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { UserId } from '../../common/decorators/user-id.decorator';
 import { CreateTransactionDto } from './dto/create-transaction.dto';
+import { GetTransactionsQueryDto } from './dto/get-transactions.dto';
 import { UpdateTransactionDto } from './dto/update-transaction.dto';
 import { TransactionsService } from './transactions.service';
 
@@ -17,8 +19,11 @@ export class TransactionsController {
   constructor(private readonly transactionsService: TransactionsService) {}
 
   @Get()
-  findAll(@UserId() userId: string) {
-    return this.transactionsService.findAll(userId);
+  findAll(
+    @UserId() userId: string,
+    @Query() query: GetTransactionsQueryDto,
+  ) {
+    return this.transactionsService.findAll(userId, query);
   }
 
   @Post()
