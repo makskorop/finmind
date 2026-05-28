@@ -1,4 +1,5 @@
 ---
+name: compound-pattern
 description: Compound component pattern for React — context-sharing parent + sub-components with TypeScript.
 globs: apps/web/**/*.tsx,apps/web/**/*.ts
 alwaysApply: false

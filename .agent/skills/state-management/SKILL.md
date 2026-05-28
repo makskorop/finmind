@@ -1,4 +1,5 @@
 ---
+name: state-management
 description: Client state management with Zustand — slice pattern, TypeScript, and integration with React Query.
 globs: apps/web/**/*.ts,apps/web/**/*.tsx
 alwaysApply: false

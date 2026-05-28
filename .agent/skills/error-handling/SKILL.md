@@ -1,4 +1,5 @@
 ---
+name: error-handling
 description: Error handling conventions — NestJS exceptions, React error boundaries, and API error contracts.
 globs: apps/**/*.ts,apps/**/*.tsx
 alwaysApply: false

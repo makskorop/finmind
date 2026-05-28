@@ -1,4 +1,5 @@
 ---
+name: naming-conventions
 description: Naming case conventions — camelCase variables, PascalCase components/types/interfaces/enums, SCREAMING_SNAKE_CASE constants.
 globs: apps/**/*.ts,apps/**/*.tsx,packages/**/*.ts
 alwaysApply: true

@@ -1,4 +1,5 @@
 ---
+name: nestjs-file-structure
 description: Enforces NestJS backend file and folder structure conventions in the monorepo.
 globs: apps/api/**/*.ts
 alwaysApply: false

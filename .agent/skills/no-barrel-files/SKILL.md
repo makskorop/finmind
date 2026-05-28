@@ -1,4 +1,5 @@
 ---
+name: no-barrel-files
 description: Prohibit barrel (index.ts re-export) files in frontend and backend apps. Direct imports only. Does NOT apply to shared packages.
 globs: apps/web/**/*.ts,apps/web/**/*.tsx,apps/api/**/*.ts
 alwaysApply: false

@@ -1,4 +1,5 @@
 ---
+name: testing-backend
 description: Backend testing conventions — NestJS unit tests with Jest, integration tests, e2e tests with Supertest, and test factory patterns.
 globs: apps/api/**/*.spec.ts,apps/api/**/*.e2e-spec.ts
 alwaysApply: false

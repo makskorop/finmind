@@ -1,4 +1,5 @@
 ---
+name: typescript-conventions
 description: TypeScript strict conventions for the entire monorepo — types, inference, generics, and forbidden patterns.
 globs: apps/**/*.ts,apps/**/*.tsx,packages/**/*.ts
 alwaysApply: true
