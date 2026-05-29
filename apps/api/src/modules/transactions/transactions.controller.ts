@@ -19,10 +19,7 @@ export class TransactionsController {
   constructor(private readonly transactionsService: TransactionsService) {}
 
   @Get()
-  findAll(
-    @UserId() userId: string,
-    @Query() query: GetTransactionsQueryDto,
-  ) {
+  findAll(@UserId() userId: string, @Query() query: GetTransactionsQueryDto) {
     return this.transactionsService.findAll(userId, query);
   }
 

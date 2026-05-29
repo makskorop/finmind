@@ -1,7 +1,4 @@
-import {
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import type { AuthResponseDto } from '@finmind/shared-types';
@@ -10,10 +7,7 @@ import type { Response } from 'express';
 import { toUserPublic } from '../../common/mappers/entity.mapper';
 import { User } from '../../entities/user.entity';
 import { UsersService } from '../users/users.service';
-import {
-  parseDurationToMs,
-  type JwtPayload,
-} from './auth.constants';
+import { parseDurationToMs, type JwtPayload } from './auth.constants';
 import { SignInDto } from './dto/sign-in.dto';
 import { SignUpDto } from './dto/sign-up.dto';
 
@@ -36,8 +30,10 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
   ) {
-    this.accessSecret = this.configService.getOrThrow<string>('JWT_ACCESS_SECRET');
-    this.refreshSecret = this.configService.getOrThrow<string>('JWT_REFRESH_SECRET');
+    this.accessSecret =
+      this.configService.getOrThrow<string>('JWT_ACCESS_SECRET');
+    this.refreshSecret =
+      this.configService.getOrThrow<string>('JWT_REFRESH_SECRET');
     this.accessTtl = this.configService.get<string>('JWT_ACCESS_TTL', '15m');
     this.refreshTtl = this.configService.get<string>('JWT_REFRESH_TTL', '7d');
     this.refreshCookieName = this.configService.get<string>(
@@ -45,7 +41,8 @@ export class AuthService {
       'finmind_refresh',
     );
     this.refreshCookieMaxAge = parseDurationToMs(this.refreshTtl);
-    this.cookieSecure = this.configService.get<string>('NODE_ENV') === 'production';
+    this.cookieSecure =
+      this.configService.get<string>('NODE_ENV') === 'production';
   }
 
   async signUp(dto: SignUpDto): Promise<AuthSessionResult> {
@@ -83,7 +80,10 @@ export class AuthService {
       });
     }
 
-    const isValid = await bcrypt.compare(rawRefreshToken, user.refreshTokenHash);
+    const isValid = await bcrypt.compare(
+      rawRefreshToken,
+      user.refreshTokenHash,
+    );
     if (!isValid) {
       throw new UnauthorizedException({
         code: 'INVALID_REFRESH',

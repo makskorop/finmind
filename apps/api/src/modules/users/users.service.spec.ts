@@ -1,4 +1,8 @@
-import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { RecurringExpenseCategory } from '@finmind/shared-types';
@@ -22,7 +26,7 @@ function makeUser(overrides: Partial<User> = {}): User {
     transactions: [],
     wishlistItems: [],
     ...overrides,
-  } as User;
+  };
 }
 
 describe('UsersService.completeOnboarding', () => {
@@ -46,7 +50,10 @@ describe('UsersService.completeOnboarding', () => {
       providers: [
         UsersService,
         { provide: getRepositoryToken(User), useValue: usersRepo },
-        { provide: getRepositoryToken(RecurringExpense), useValue: expensesRepo },
+        {
+          provide: getRepositoryToken(RecurringExpense),
+          useValue: expensesRepo,
+        },
       ],
     }).compile();
 
@@ -78,7 +85,11 @@ describe('UsersService.completeOnboarding', () => {
         workDaysPerMonth: 20,
         hoursPerDay: 8,
         recurringExpenses: [
-          { name: 'Rent', category: RecurringExpenseCategory.HOUSING, monthlyAmount: 1000 },
+          {
+            name: 'Rent',
+            category: RecurringExpenseCategory.HOUSING,
+            monthlyAmount: 1000,
+          },
         ],
       }),
     ).rejects.toBeInstanceOf(BadRequestException);

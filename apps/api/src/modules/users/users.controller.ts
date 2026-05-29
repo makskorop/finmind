@@ -30,11 +30,7 @@ export class UsersController {
   }
 
   @Patch('profile')
-  updateProfile(
-    @UserId() userId: string,
-    @Body() dto: UpdateProfileDto,
-  ) {
+  updateProfile(@UserId() userId: string, @Body() dto: UpdateProfileDto) {
     return this.usersService.updateProfile(userId, dto);
   }
 }
-

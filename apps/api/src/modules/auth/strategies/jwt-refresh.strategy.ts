@@ -3,10 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { Request } from 'express';
 import { Strategy } from 'passport-jwt';
-import {
-  JWT_REFRESH_STRATEGY,
-  type JwtPayload,
-} from '../auth.constants';
+import { JWT_REFRESH_STRATEGY, type JwtPayload } from '../auth.constants';
 
 function extractRefreshTokenFromCookie(cookieName: string) {
   return (req: Request): string | null => {

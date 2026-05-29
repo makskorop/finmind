@@ -1,5 +1,11 @@
 import { RecurringExpenseCategory } from '@finmind/shared-types';
-import { IsEnum, IsNumber, IsPositive, IsString, MaxLength } from 'class-validator';
+import {
+  IsEnum,
+  IsNumber,
+  IsPositive,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 export class CreateRecurringExpenseDto {
   @IsString()

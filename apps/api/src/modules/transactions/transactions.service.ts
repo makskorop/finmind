@@ -1,9 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import {
-  TransactionCategory,
-  TransactionType,
-} from '@finmind/shared-types';
+import { TransactionCategory, TransactionType } from '@finmind/shared-types';
 import { Repository } from 'typeorm';
 import { HourlyRateNotSetError } from '../../common/errors/hourly-rate-not-set.error';
 import { toTransaction } from '../../common/mappers/entity.mapper';
@@ -27,7 +24,8 @@ export class TransactionsService {
   ) {}
 
   async findAll(userId: string, query?: GetTransactionsQueryDto) {
-    const qb = this.transactionsRepository.createQueryBuilder('transaction')
+    const qb = this.transactionsRepository
+      .createQueryBuilder('transaction')
       .where('transaction.userId = :userId', { userId })
       .orderBy('transaction.date', 'DESC')
       .addOrderBy('transaction.createdAt', 'DESC');
@@ -37,7 +35,9 @@ export class TransactionsService {
     }
 
     if (query?.startDate) {
-      qb.andWhere('transaction.date >= :startDate', { startDate: query.startDate });
+      qb.andWhere('transaction.date >= :startDate', {
+        startDate: query.startDate,
+      });
     }
 
     if (query?.endDate) {
@@ -45,7 +45,9 @@ export class TransactionsService {
     }
 
     if (query?.categories && query.categories.length > 0) {
-      qb.andWhere('transaction.category IN (:...categories)', { categories: query.categories });
+      qb.andWhere('transaction.category IN (:...categories)', {
+        categories: query.categories,
+      });
     }
 
     const items = await qb.getMany();
@@ -63,11 +65,7 @@ export class TransactionsService {
       dto.isForceMajeure === true ||
       dto.category === TransactionCategory.FORCE_MAJEURE;
 
-    const hoursValue = this.computeHoursValue(
-      dto.type,
-      dto.amount,
-      hourlyRate,
-    );
+    const hoursValue = this.computeHoursValue(dto.type, dto.amount, hourlyRate);
 
     const transaction = this.transactionsRepository.create({
       userId,

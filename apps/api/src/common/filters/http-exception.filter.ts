@@ -29,7 +29,9 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         exceptionResponse !== null &&
         'message' in exceptionResponse
       ) {
-        const rawMessage = (exceptionResponse as { message?: string | string[] }).message;
+        const rawMessage = (
+          exceptionResponse as { message?: string | string[] }
+        ).message;
         if (Array.isArray(rawMessage)) {
           message = rawMessage.join(', ');
         } else if (typeof rawMessage === 'string') {

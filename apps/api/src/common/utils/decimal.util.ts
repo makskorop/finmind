@@ -14,6 +14,6 @@ export function divideToDecimalString(
   if (denominator <= 0) {
     return null;
   }
-  
+
   return (numerator / denominator).toFixed(scale);
 }

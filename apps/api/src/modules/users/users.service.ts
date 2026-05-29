@@ -10,10 +10,7 @@ import { Repository } from 'typeorm';
 import { toUserPublic } from '../../common/mappers/entity.mapper';
 import { computeHourlyRate } from '../../common/utils/hourly-rate.util';
 import { toDecimalString } from '../../common/utils/decimal.util';
-import {
-  sumRecurringExpenses,
-  maxAllowedSavings,
-} from '@finmind/shared-types';
+import { sumRecurringExpenses, maxAllowedSavings } from '@finmind/shared-types';
 import { User } from '../../entities/user.entity';
 import { RecurringExpense } from '../../entities/recurring-expense.entity';
 import { CompleteOnboardingDto } from './dto/complete-onboarding.dto';

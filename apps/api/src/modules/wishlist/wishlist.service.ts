@@ -1,6 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { WishlistStatus } from '@finmind/shared-types';
+import { TransactionType, WishlistStatus } from '@finmind/shared-types';
 import { Repository } from 'typeorm';
 import { HourlyRateNotSetError } from '../../common/errors/hourly-rate-not-set.error';
 import { toWishlistItem } from '../../common/mappers/entity.mapper';
@@ -11,8 +15,10 @@ import {
 } from '../../common/utils/decimal.util';
 import { WishlistItem } from '../../entities/wishlist-item.entity';
 import { UsersService } from '../users/users.service';
+import { TransactionsService } from '../transactions/transactions.service';
 import { CreateWishlistItemDto } from './dto/create-wishlist-item.dto';
 import { UpdateWishlistItemDto } from './dto/update-wishlist-item.dto';
+import { UpdateWishlistStatusDto } from './dto/update-wishlist-status.dto';
 
 @Injectable()
 export class WishlistService {
@@ -20,6 +26,7 @@ export class WishlistService {
     @InjectRepository(WishlistItem)
     private readonly wishlistRepository: Repository<WishlistItem>,
     private readonly usersService: UsersService,
+    private readonly transactionsService: TransactionsService,
   ) {}
 
   async findAll(userId: string) {
@@ -87,6 +94,42 @@ export class WishlistService {
     return toWishlistItem(this.refreshStatus(saved));
   }
 
+  async updateStatus(userId: string, id: string, dto: UpdateWishlistStatusDto) {
+    const item = await this.findOwned(userId, id);
+
+    if (dto.status === item.status) {
+      return toWishlistItem(item);
+    }
+
+    if (dto.status === WishlistStatus.COMPLETED) {
+      if (item.status === WishlistStatus.ACTIVE_COOLING) {
+        throw new BadRequestException('Item is still in cooling-off period');
+      }
+      if (item.status === WishlistStatus.COMPLETED) {
+        throw new BadRequestException('Item is already completed');
+      }
+      if (
+        item.status === WishlistStatus.CANCELED ||
+        item.status === WishlistStatus.ARCHIVED
+      ) {
+        throw new BadRequestException(
+          `Cannot complete an item that is already ${item.status.toLowerCase()}`,
+        );
+      }
+
+      await this.transactionsService.create(userId, {
+        type: TransactionType.EXPENSE,
+        name: item.title,
+        amount: parseFloat(item.price),
+        category: 'WISHLIST_PURCHASE',
+      });
+    }
+
+    item.status = dto.status;
+    const saved = await this.wishlistRepository.save(item);
+    return toWishlistItem(saved);
+  }
+
   async remove(userId: string, id: string) {
     const item = await this.findOwned(userId, id);
     await this.wishlistRepository.remove(item);
@@ -102,7 +145,9 @@ export class WishlistService {
     return item;
   }
 
-  private async persistStatusIfNeeded(item: WishlistItem): Promise<WishlistItem> {
+  private async persistStatusIfNeeded(
+    item: WishlistItem,
+  ): Promise<WishlistItem> {
     const previousStatus = item.status;
     this.refreshStatus(item);
     if (item.status !== previousStatus) {

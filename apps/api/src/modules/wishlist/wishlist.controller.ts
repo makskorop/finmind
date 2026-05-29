@@ -10,6 +10,7 @@ import {
 import { UserId } from '../../common/decorators/user-id.decorator';
 import { CreateWishlistItemDto } from './dto/create-wishlist-item.dto';
 import { UpdateWishlistItemDto } from './dto/update-wishlist-item.dto';
+import { UpdateWishlistStatusDto } from './dto/update-wishlist-status.dto';
 import { WishlistService } from './wishlist.service';
 
 @Controller('wishlist')
@@ -33,6 +34,15 @@ export class WishlistController {
     @Body() dto: UpdateWishlistItemDto,
   ) {
     return this.wishlistService.update(userId, id, dto);
+  }
+
+  @Patch(':id/status')
+  updateStatus(
+    @UserId() userId: string,
+    @Param('id') id: string,
+    @Body() dto: UpdateWishlistStatusDto,
+  ) {
+    return this.wishlistService.updateStatus(userId, id, dto);
   }
 
   @Delete(':id')

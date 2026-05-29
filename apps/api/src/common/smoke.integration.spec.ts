@@ -5,10 +5,7 @@ import { RecurringExpense } from '../entities/recurring-expense.entity';
 import { Transaction } from '../entities/transaction.entity';
 import { User } from '../entities/user.entity';
 import { WishlistItem } from '../entities/wishlist-item.entity';
-import {
-  TransactionCategory,
-  TransactionType,
-} from '@finmind/shared-types';
+import { TransactionCategory, TransactionType } from '@finmind/shared-types';
 import { TransactionsService } from '../modules/transactions/transactions.service';
 import { UsersService } from '../modules/users/users.service';
 
@@ -33,7 +30,12 @@ const usePostgres = process.env.SMOKE_TEST_DB === 'true';
           entities: [User, RecurringExpense, Transaction, WishlistItem],
           synchronize: false,
         }),
-        TypeOrmModule.forFeature([User, RecurringExpense, Transaction, WishlistItem]),
+        TypeOrmModule.forFeature([
+          User,
+          RecurringExpense,
+          Transaction,
+          WishlistItem,
+        ]),
       ],
       providers: [UsersService, TransactionsService],
     }).compile();
