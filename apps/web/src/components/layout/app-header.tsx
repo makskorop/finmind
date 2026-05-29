@@ -1,7 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { cn } from '@/lib/cn';
-import { Button } from '@/components/ui/button/button';
-import { useAuth } from '@/features/auth/use-auth';
+import { UserDropdown } from './user-dropdown';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard' },
@@ -14,7 +13,6 @@ interface AppHeaderProps {
 }
 
 export function AppHeader({ onLogout }: AppHeaderProps) {
-  const { user } = useAuth();
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
@@ -48,12 +46,7 @@ export function AppHeader({ onLogout }: AppHeaderProps) {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="hidden max-w-[12rem] truncate text-sm text-slate-500 sm:inline">
-            {user?.fullName}
-          </span>
-          <Button variant="secondary" size="sm" onClick={onLogout}>
-            Logout
-          </Button>
+          <UserDropdown onLogout={onLogout} />
         </div>
       </div>
     </header>

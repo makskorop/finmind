@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, Patch } from '@nestjs/common';
 import { UserId } from '../../common/decorators/user-id.decorator';
 import { CompleteOnboardingDto } from './dto/complete-onboarding.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UsersService } from './users.service';
 
 @Controller('users')
@@ -26,6 +27,14 @@ export class UsersController {
     @Body() dto: CompleteOnboardingDto,
   ) {
     return this.usersService.completeOnboarding(userId, dto);
+  }
+
+  @Patch('profile')
+  updateProfile(
+    @UserId() userId: string,
+    @Body() dto: UpdateProfileDto,
+  ) {
+    return this.usersService.updateProfile(userId, dto);
   }
 }
 

@@ -18,6 +18,7 @@ import { User } from '../../entities/user.entity';
 import { RecurringExpense } from '../../entities/recurring-expense.entity';
 import { CompleteOnboardingDto } from './dto/complete-onboarding.dto';
 import { RegisterDto } from './dto/register.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 
 @Injectable()
 export class UsersService {
@@ -144,5 +145,32 @@ export class UsersService {
     }
 
     return toUserPublic(user);
+  }
+
+  async updateProfile(userId: string, dto: UpdateProfileDto) {
+    const user = await this.findById(userId);
+
+    if (dto.fullName) {
+      user.fullName = dto.fullName;
+    }
+
+    if (dto.password) {
+      user.passwordHash = await bcrypt.hash(dto.password, 10);
+    }
+
+    if (dto.monthlyIncome !== undefined) {
+      user.monthlyIncome = toDecimalString(dto.monthlyIncome);
+    }
+
+    if (dto.savingsGoal !== undefined) {
+      user.savingsGoal = toDecimalString(dto.savingsGoal);
+    }
+
+    if (dto.hourlyRate !== undefined) {
+      user.hourlyRate = toDecimalString(dto.hourlyRate);
+    }
+
+    const saved = await this.usersRepository.save(user);
+    return toUserPublic(saved);
   }
 }
