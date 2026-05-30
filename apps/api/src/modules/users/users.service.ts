@@ -13,6 +13,7 @@ import { toDecimalString } from '../../common/utils/decimal.util';
 import { sumRecurringExpenses, maxAllowedSavings } from '@finmind/shared-types';
 import { User } from '../../entities/user.entity';
 import { RecurringExpense } from '../../entities/recurring-expense.entity';
+import { OnboardingResult } from '../../entities/onboarding-result.entity';
 import { CompleteOnboardingDto } from './dto/complete-onboarding.dto';
 import { RegisterDto } from './dto/register.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
@@ -24,6 +25,8 @@ export class UsersService {
     private readonly usersRepository: Repository<User>,
     @InjectRepository(RecurringExpense)
     private readonly recurringExpensesRepository: Repository<RecurringExpense>,
+    @InjectRepository(OnboardingResult)
+    private readonly onboardingResultRepository: Repository<OnboardingResult>,
   ) {}
 
   async register(dto: RegisterDto) {
@@ -121,11 +124,22 @@ export class UsersService {
       throw new BadRequestException('Hourly rate must be greater than zero');
     }
 
-    user.monthlyIncome = toDecimalString(dto.monthlyIncome);
-    user.savingsGoal = toDecimalString(dto.savingsGoal);
-    user.hourlyRate = toDecimalString(hourlyRate);
+    let onboardingResult = user.onboardingResult;
+    if (!onboardingResult) {
+      onboardingResult = this.onboardingResultRepository.create({
+        userId,
+        monthlyIncome: toDecimalString(dto.monthlyIncome),
+        savingsGoal: toDecimalString(dto.savingsGoal),
+        hourlyRate: toDecimalString(hourlyRate),
+      });
+    } else {
+      onboardingResult.monthlyIncome = toDecimalString(dto.monthlyIncome);
+      onboardingResult.savingsGoal = toDecimalString(dto.savingsGoal);
+      onboardingResult.hourlyRate = toDecimalString(hourlyRate);
+    }
 
-    await this.usersRepository.save(user);
+    await this.onboardingResultRepository.save(onboardingResult);
+    user.onboardingResult = onboardingResult;
 
     await this.recurringExpensesRepository.delete({ userId });
 
@@ -147,6 +161,31 @@ export class UsersService {
   async updateProfile(userId: string, dto: UpdateProfileDto) {
     const user = await this.findById(userId);
 
+    let hasOnboardingChanges = false;
+    let onboardingResult = user.onboardingResult;
+
+    if (dto.monthlyIncome !== undefined || dto.savingsGoal !== undefined || dto.hourlyRate !== undefined) {
+      hasOnboardingChanges = true;
+      if (!onboardingResult) {
+        onboardingResult = this.onboardingResultRepository.create({
+          userId: user.id,
+          monthlyIncome: toDecimalString(dto.monthlyIncome ?? 0),
+          savingsGoal: toDecimalString(dto.savingsGoal ?? 0),
+          hourlyRate: toDecimalString(dto.hourlyRate ?? 0),
+        });
+      } else {
+        if (dto.monthlyIncome !== undefined) {
+          onboardingResult.monthlyIncome = toDecimalString(dto.monthlyIncome);
+        }
+        if (dto.savingsGoal !== undefined) {
+          onboardingResult.savingsGoal = toDecimalString(dto.savingsGoal);
+        }
+        if (dto.hourlyRate !== undefined) {
+          onboardingResult.hourlyRate = toDecimalString(dto.hourlyRate);
+        }
+      }
+    }
+
     if (dto.fullName) {
       user.fullName = dto.fullName;
     }
@@ -155,16 +194,9 @@ export class UsersService {
       user.passwordHash = await bcrypt.hash(dto.password, 10);
     }
 
-    if (dto.monthlyIncome !== undefined) {
-      user.monthlyIncome = toDecimalString(dto.monthlyIncome);
-    }
-
-    if (dto.savingsGoal !== undefined) {
-      user.savingsGoal = toDecimalString(dto.savingsGoal);
-    }
-
-    if (dto.hourlyRate !== undefined) {
-      user.hourlyRate = toDecimalString(dto.hourlyRate);
+    if (hasOnboardingChanges && onboardingResult) {
+      await this.onboardingResultRepository.save(onboardingResult);
+      user.onboardingResult = onboardingResult;
     }
 
     const saved = await this.usersRepository.save(user);

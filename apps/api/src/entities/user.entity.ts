@@ -3,6 +3,7 @@ import {
   CreateDateColumn,
   Entity,
   OneToMany,
+  OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -10,6 +11,7 @@ import { RecurringExpense } from './recurring-expense.entity';
 import { Transaction } from './transaction.entity';
 import { WishlistItem } from './wishlist-item.entity';
 import { Notification } from './notification.entity';
+import { OnboardingResult } from './onboarding-result.entity';
 
 @Entity('users')
 export class User {
@@ -28,14 +30,24 @@ export class User {
   @Column()
   fullName: string;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, default: () => '0.00' })
-  monthlyIncome: string;
+  @OneToOne(() => OnboardingResult, (onboarding) => onboarding.user, {
+    cascade: true,
+    eager: true,
+    nullable: true,
+  })
+  onboardingResult?: OnboardingResult | null;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, default: () => '0.00' })
-  savingsGoal: string;
+  get monthlyIncome(): string {
+    return this.onboardingResult?.monthlyIncome ?? '0.00';
+  }
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, default: () => '0.00' })
-  hourlyRate: string;
+  get savingsGoal(): string {
+    return this.onboardingResult?.savingsGoal ?? '0.00';
+  }
+
+  get hourlyRate(): string {
+    return this.onboardingResult?.hourlyRate ?? '0.00';
+  }
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;

@@ -5,6 +5,7 @@ import { RecurringExpense } from '../entities/recurring-expense.entity';
 import { Transaction } from '../entities/transaction.entity';
 import { User } from '../entities/user.entity';
 import { WishlistItem } from '../entities/wishlist-item.entity';
+import { OnboardingResult } from '../entities/onboarding-result.entity';
 import { TransactionCategory, TransactionType } from '@finmind/shared-types';
 import { TransactionsService } from '../modules/transactions/transactions.service';
 import { UsersService } from '../modules/users/users.service';
@@ -27,7 +28,7 @@ const usePostgres = process.env.SMOKE_TEST_DB === 'true';
           username: process.env.DATABASE_USER ?? 'postgres',
           password: process.env.DATABASE_PASSWORD ?? 'root',
           database: process.env.DATABASE_NAME ?? 'finmind',
-          entities: [User, RecurringExpense, Transaction, WishlistItem],
+          entities: [User, RecurringExpense, Transaction, WishlistItem, OnboardingResult],
           synchronize: false,
         }),
         TypeOrmModule.forFeature([
@@ -35,6 +36,7 @@ const usePostgres = process.env.SMOKE_TEST_DB === 'true';
           RecurringExpense,
           Transaction,
           WishlistItem,
+          OnboardingResult,
         ]),
       ],
       providers: [UsersService, TransactionsService],

@@ -8,25 +8,38 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { RecurringExpenseCategory } from '@finmind/shared-types';
 import { RecurringExpense } from '../../entities/recurring-expense.entity';
 import { User } from '../../entities/user.entity';
+import { OnboardingResult } from '../../entities/onboarding-result.entity';
 import { UsersService } from './users.service';
 
-function makeUser(overrides: Partial<User> = {}): User {
-  return {
+function makeUser(overrides: any = {}): User {
+  const onboardingResult = {
+    id: 'onboarding-1',
+    userId: 'user-1',
+    monthlyIncome: overrides.monthlyIncome ?? '0.00',
+    savingsGoal: overrides.savingsGoal ?? '0.00',
+    hourlyRate: overrides.hourlyRate ?? '0.00',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
+
+  const user = {
     id: 'user-1',
     email: 'test@example.com',
     passwordHash: 'hash',
     refreshTokenHash: null,
     fullName: 'Test User',
-    monthlyIncome: '0.00',
-    savingsGoal: '0.00',
-    hourlyRate: '0.00',
+    onboardingResult,
+    get monthlyIncome() { return this.onboardingResult?.monthlyIncome ?? '0.00'; },
+    get savingsGoal() { return this.onboardingResult?.savingsGoal ?? '0.00'; },
+    get hourlyRate() { return this.onboardingResult?.hourlyRate ?? '0.00'; },
     createdAt: new Date(),
     updatedAt: new Date(),
     recurringExpenses: [],
     transactions: [],
     wishlistItems: [],
-    ...overrides,
-  };
+  } as unknown as User;
+
+  return user;
 }
 
 describe('UsersService.completeOnboarding', () => {
@@ -45,6 +58,11 @@ describe('UsersService.completeOnboarding', () => {
     save: jest.fn(),
   };
 
+  const onboardingResultRepo = {
+    create: jest.fn().mockImplementation((val) => val),
+    save: jest.fn().mockImplementation((val) => Promise.resolve(val)),
+  };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -53,6 +71,10 @@ describe('UsersService.completeOnboarding', () => {
         {
           provide: getRepositoryToken(RecurringExpense),
           useValue: expensesRepo,
+        },
+        {
+          provide: getRepositoryToken(OnboardingResult),
+          useValue: onboardingResultRepo,
         },
       ],
     }).compile();
@@ -98,7 +120,8 @@ describe('UsersService.completeOnboarding', () => {
   it('computes hourlyRate correctly from work schedule when not provided', async () => {
     const user = makeUser({ hourlyRate: '0.00' });
     usersRepo.findOne.mockResolvedValue(user);
-    usersRepo.save.mockResolvedValue({ ...user, hourlyRate: '18.75' });
+    usersRepo.save.mockResolvedValue(user);
+    onboardingResultRepo.save.mockResolvedValue({ ...user.onboardingResult, hourlyRate: '18.75' });
     expensesRepo.delete.mockResolvedValue(undefined);
     expensesRepo.create.mockReturnValue({});
     expensesRepo.save.mockResolvedValue([]);
@@ -112,7 +135,7 @@ describe('UsersService.completeOnboarding', () => {
     });
 
     // 3000 / (20 * 8) = 18.75
-    expect(usersRepo.save).toHaveBeenCalledWith(
+    expect(onboardingResultRepo.save).toHaveBeenCalledWith(
       expect.objectContaining({ hourlyRate: '18.75' }),
     );
   });
