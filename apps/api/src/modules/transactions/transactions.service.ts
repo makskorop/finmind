@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { TransactionCategory, TransactionType } from '@finmind/shared-types';
+import { TransactionCategory, TransactionType, todayIsoDate } from '@finmind/shared-types';
 import { Repository } from 'typeorm';
 import { HourlyRateNotSetError } from '../../common/errors/hourly-rate-not-set.error';
 import { toTransaction } from '../../common/mappers/entity.mapper';
@@ -75,7 +75,7 @@ export class TransactionsService {
       category: dto.category,
       amount: toDecimalString(dto.amount),
       hoursValue,
-      date: dto.date ?? new Date().toISOString().slice(0, 10),
+      date: dto.date ?? todayIsoDate(),
       isForceMajeure,
     });
 

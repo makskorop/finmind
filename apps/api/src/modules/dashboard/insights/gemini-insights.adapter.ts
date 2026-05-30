@@ -28,7 +28,7 @@ export class GeminiInsightsAdapter implements BehavioralInsightsAdapter {
         upcomingFixedExpenses: context.upcomingFixedExpenses,
       };
 
-      const model = this.genAI.getGenerativeModel({ model: 'gemini-2.5-flash-lite' });
+      const model = this.genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
       const prompt = `You are a supportive financial coach helping the user reduce financial anxiety and prevent impulse shopping.
 Transform these dry financial metrics into a supportive, tailored behavioral psychology tip.

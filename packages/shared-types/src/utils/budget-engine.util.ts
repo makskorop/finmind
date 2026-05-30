@@ -93,12 +93,14 @@ export function isCashFlowAtRisk(
 
 export function computeTodayProgressRatio(
   todayStandardSpend: number,
-  dailySafeToSpendLimit: number,
+  availableFreeBudget: number,
+  remainingDaysInMonth: number,
 ): number {
-  if (dailySafeToSpendLimit <= 0) {
-    return todayStandardSpend > 0 ? 1 : 0;
+  const limitBeforeToday = (availableFreeBudget + todayStandardSpend) / remainingDaysInMonth;
+  if (limitBeforeToday <= 0) {
+    return todayStandardSpend > 0 ? 2 + todayStandardSpend / 100 : 0;
   }
-  return todayStandardSpend / dailySafeToSpendLimit;
+  return todayStandardSpend / limitBeforeToday;
 }
 
 export function computeBudgetEngine(input: BudgetEngineInput): BudgetEngineResult {
@@ -133,7 +135,8 @@ export function computeBudgetEngine(input: BudgetEngineInput): BudgetEngineResul
   );
   const todayProgressRatio = computeTodayProgressRatio(
     input.todayStandardSpend,
-    dailySafeToSpendLimit,
+    availableFreeBudget,
+    input.remainingDaysInMonth,
   );
 
   return {

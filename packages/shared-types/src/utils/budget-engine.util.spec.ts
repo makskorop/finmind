@@ -100,4 +100,21 @@ describe('budget-engine.util', () => {
     });
     expect(result.todayProgressRatio).toBeGreaterThan(1);
   });
+
+  it('computes today progress ratio as over limit (ratio > 1) when daily limit is zero or negative and spend is positive', () => {
+    const result1 = computeBudgetEngine({
+      ...baseInput,
+      monthlyIncome: 4000, // availableFreeBudget becomes -1000, so dailySafeToSpendLimit <= 0
+      todayStandardSpend: 100,
+      remainingDaysInMonth: 10,
+    });
+    const result2 = computeBudgetEngine({
+      ...baseInput,
+      monthlyIncome: 4000,
+      todayStandardSpend: 200,
+      remainingDaysInMonth: 10,
+    });
+    expect(result1.todayProgressRatio).toBeGreaterThan(1);
+    expect(result2.todayProgressRatio).toBeGreaterThan(result1.todayProgressRatio);
+  });
 });

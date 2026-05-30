@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { TransactionType } from '@finmind/shared-types';
+import { TransactionType, todayIsoDate } from '@finmind/shared-types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { X } from 'lucide-react';
@@ -54,7 +54,7 @@ export function TransactionModal({ isOpen, onClose, transaction }: TransactionMo
       name: '',
       category: '',
       amountInput: '',
-      date: new Date().toISOString().split('T')[0],
+      date: todayIsoDate(),
       isForceMajeure: false,
     },
   });
@@ -80,7 +80,7 @@ export function TransactionModal({ isOpen, onClose, transaction }: TransactionMo
           name: '',
           category: '',
           amountInput: '',
-          date: new Date().toISOString().split('T')[0],
+          date: todayIsoDate(),
           isForceMajeure: false,
         });
       }
