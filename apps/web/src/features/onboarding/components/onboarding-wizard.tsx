@@ -87,6 +87,9 @@ export function OnboardingWizard() {
   return (
     <div className="w-full max-w-2xl px-4 md:px-0">
       <div className="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-10 overflow-hidden">
+        <div className="mb-6 flex justify-center">
+          <img src="/logo.svg" alt="FinMind Logo" className="h-12 w-12" />
+        </div>
         
         {form.formState.errors.root?.serverError && (
           <div className="mb-6 rounded-2xl bg-red-50 border border-red-200 p-4 text-sm text-red-600">

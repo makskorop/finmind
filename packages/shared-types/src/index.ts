@@ -1,7 +1,11 @@
 export * from './enums';
 export * from './models';
 export * from './payloads';
+export * from './constants/budget.constants';
+export * from './features/dashboard.model';
 export * from './features/safe-to-spend.model';
+export * from './utils/budget-date.util';
+export * from './utils/budget-engine.util';
 export * from './utils/onboarding.util';
 export * from './schemas/user.schema';
 export type { ApiError } from './types/api.types';

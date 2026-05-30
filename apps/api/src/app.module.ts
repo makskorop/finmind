@@ -10,6 +10,7 @@ import { RecurringExpensesModule } from './modules/recurring-expenses/recurring-
 import { TransactionsModule } from './modules/transactions/transactions.module';
 import { UsersModule } from './modules/users/users.module';
 import { WishlistModule } from './modules/wishlist/wishlist.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { WishlistModule } from './modules/wishlist/wishlist.module';
     RecurringExpensesModule,
     TransactionsModule,
     WishlistModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [

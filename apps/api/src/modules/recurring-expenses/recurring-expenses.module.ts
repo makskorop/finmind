@@ -8,5 +8,6 @@ import { RecurringExpensesService } from './recurring-expenses.service';
   imports: [TypeOrmModule.forFeature([RecurringExpense])],
   controllers: [RecurringExpensesController],
   providers: [RecurringExpensesService],
+  exports: [RecurringExpensesService],
 })
 export class RecurringExpensesModule {}

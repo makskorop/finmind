@@ -12,6 +12,7 @@ import { Combobox } from '@/components/ui/select/combobox';
 import { DatePicker } from '@/components/ui/date-picker/date-picker';
 import { Checkbox } from '@/components/ui/checkbox/checkbox';
 import { useAuth } from '@/features/auth/use-auth';
+import { dashboardKeys } from '@/features/dashboard/api/dashboard.queries';
 import { apiClient } from '@/lib/api-client';
 
 
@@ -103,6 +104,7 @@ export function TransactionModal({ isOpen, onClose, transaction }: TransactionMo
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      queryClient.invalidateQueries({ queryKey: dashboardKeys.all() });
       onClose();
     },
   });

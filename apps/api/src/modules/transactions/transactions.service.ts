@@ -15,6 +15,7 @@ import { CreateTransactionDto } from './dto/create-transaction.dto';
 import { GetTransactionsQueryDto } from './dto/get-transactions.dto';
 import { UpdateTransactionDto } from './dto/update-transaction.dto';
 
+/** Dashboard safe-to-spend is derived on each GET /dashboard (stateless recompute). */
 @Injectable()
 export class TransactionsService {
   constructor(

@@ -12,6 +12,7 @@ import { User } from './user.entity';
 
 @Entity('transactions')
 @Index(['userId'])
+@Index(['userId', 'date'])
 export class Transaction {
   @PrimaryGeneratedColumn('uuid')
   id: string;

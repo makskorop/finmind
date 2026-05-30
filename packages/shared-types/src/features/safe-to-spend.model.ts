@@ -1,5 +1,1 @@
-export interface SafeToSpendLimit {
-  dailyLimit: string;
-  remainingToday: string;
-  currency: string;
-}
+export type { SafeToSpendLimit } from './dashboard.model';
