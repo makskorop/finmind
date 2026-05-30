@@ -11,6 +11,7 @@ export const CATEGORY_LABELS: Record<RecurringExpenseCategory, string> = {
 const uahFormatter = new Intl.NumberFormat('uk-UA', {
   style: 'currency',
   currency: 'UAH',
+  currencyDisplay: 'code',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });

@@ -148,19 +148,19 @@ export function WishlistRow({ item, isActiveTab, onUpdateStatus, onDelete, onEdi
   return (
     <div
       className={cn(
-        'flex flex-col md:flex-row md:items-center justify-between p-4 bg-white rounded-2xl border border-slate-200 shadow-sm gap-4 transition-opacity',
+        'relative flex flex-col md:flex-row md:items-center justify-between p-5 md:p-4 bg-white rounded-2xl border border-slate-200 shadow-sm gap-4 transition-opacity',
         isInactive && 'opacity-60'
       )}
     >
-      <div className="flex-1 min-w-0">
-        <h3 className="text-slate-900 font-medium truncate text-lg">{item.title}</h3>
+      <div className="flex-1 min-w-0 pr-8 md:pr-0">
+        <h3 className="text-slate-900 font-semibold md:font-medium truncate text-lg">{item.title}</h3>
         <p className="text-slate-500 text-sm mt-1">₴{item.price}</p>
       </div>
 
-      <div className="flex flex-col md:flex-row items-start md:items-center gap-3">
+      <div className="flex flex-row flex-wrap items-center gap-2 md:gap-3">
         {/* Time Value Badge */}
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-50 text-blue-600 whitespace-nowrap">
-          <Clock className="w-4 h-4 mr-1.5" />
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs md:text-sm font-medium bg-blue-50 text-blue-600 whitespace-nowrap">
+          <Clock className="w-3.5 h-3.5 md:w-4 md:h-4 mr-1.5" />
           {item.hoursRequired} hours of work
         </span>
 
@@ -169,7 +169,7 @@ export function WishlistRow({ item, isActiveTab, onUpdateStatus, onDelete, onEdi
 
         <Popover open={isOpen} onOpenChange={setIsOpen}>
           <PopoverTrigger asChild>
-            <button className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-full transition-colors md:ml-2">
+            <button className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-full transition-colors md:static md:ml-2">
               <MoreVertical className="w-5 h-5" />
             </button>
           </PopoverTrigger>

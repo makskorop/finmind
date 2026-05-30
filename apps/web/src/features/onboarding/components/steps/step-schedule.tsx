@@ -40,6 +40,7 @@ export function StepSchedule({ form }: StepScheduleProps) {
             label="Working days per month"
             htmlFor="workDaysPerMonth"
             error={errors.workDaysPerMonth?.message}
+            labelClassName="min-h-[40px] md:min-h-0"
           >
             <Input
               id="workDaysPerMonth"
@@ -54,6 +55,7 @@ export function StepSchedule({ form }: StepScheduleProps) {
             label="Working hours per day"
             htmlFor="hoursPerDay"
             error={errors.hoursPerDay?.message}
+            labelClassName="min-h-[40px] md:min-h-0"
           >
             <Input
               id="hoursPerDay"

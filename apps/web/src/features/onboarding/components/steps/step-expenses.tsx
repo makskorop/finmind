@@ -61,6 +61,21 @@ export function StepExpenses({ form }: StepExpensesProps) {
               key={field.id}
               className="relative flex flex-col gap-3 rounded-2xl border border-slate-200 p-4 md:grid md:grid-cols-[1fr_160px_140px_40px] md:gap-3 md:items-start md:border-none md:p-0 md:rounded-none"
             >
+              {/* Mobile Card Header */}
+              <div className="flex justify-between items-center pb-2 border-b border-slate-100 md:hidden">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Expense #{index + 1}</span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  type="button"
+                  aria-label="Remove expense"
+                  className="text-slate-400 hover:text-red-500 -mr-2 h-8 w-8"
+                  onClick={() => remove(index)}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+
               {/* 1. Expense Name */}
               <div className="flex flex-col gap-1">
                 <label
@@ -134,13 +149,13 @@ export function StepExpenses({ form }: StepExpensesProps) {
                 )}
               </div>
 
-              {/* 4. Delete Button */}
+              {/* 4. Desktop Delete Button */}
               <Button
                 variant="ghost"
                 size="icon"
                 type="button"
                 aria-label="Remove expense"
-                className="absolute top-3 right-3 md:static text-slate-400 hover:text-red-500 mt-0 md:mt-0.5 shrink-0"
+                className="hidden md:inline-flex md:static text-slate-400 hover:text-red-500 mt-0.5 shrink-0"
                 onClick={() => remove(index)}
               >
                 <Trash2 className="h-4 w-4" />

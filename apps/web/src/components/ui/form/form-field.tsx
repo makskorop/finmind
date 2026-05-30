@@ -7,6 +7,7 @@ interface FormFieldProps {
   error?: string;
   children: ReactNode;
   className?: string;
+  labelClassName?: string;
 }
 
 export function FormField({
@@ -15,10 +16,14 @@ export function FormField({
   error,
   children,
   className,
+  labelClassName,
 }: FormFieldProps) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={htmlFor} className="text-sm font-medium text-slate-900">
+      <label
+        htmlFor={htmlFor}
+        className={cn('text-sm font-medium text-slate-900', labelClassName)}
+      >
         {label}
       </label>
       {children}

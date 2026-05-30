@@ -5,7 +5,6 @@ import { apiClient } from '@/lib/api-client';
 import { WishlistStatus, type WishlistItem } from '@finmind/shared-types';
 import { QuickAddBar } from './quick-add-bar';
 import { WishlistRow } from './wishlist-row';
-import { Plus } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 export function WishlistPage() {
@@ -68,14 +67,6 @@ export function WishlistPage() {
 
   const displayedItems = activeTab === 'active' ? activeItems : archivedItems;
 
-  const handleFabClick = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => {
-      const input = document.querySelector('input[name="title"]') as HTMLInputElement;
-      if (input) input.focus();
-    }, 300);
-  };
-
   return (
     <div className="relative pb-20 md:pb-0">
       <PageCard
@@ -135,13 +126,6 @@ export function WishlistPage() {
           </div>
         </div>
       </PageCard>
-
-      <button
-        onClick={handleFabClick}
-        className="fixed bottom-6 left-6 z-50 flex items-center justify-center w-14 h-14 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 hover:-translate-y-1 transition-all duration-200 md:hidden"
-      >
-        <Plus className="w-6 h-6" />
-      </button>
     </div>
   );
 }

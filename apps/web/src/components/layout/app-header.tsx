@@ -1,11 +1,12 @@
 import { Link, NavLink } from 'react-router-dom';
 import { cn } from '@/lib/cn';
 import { UserDropdown } from './user-dropdown';
+import { BarChart3, Heart, LayoutDashboard } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { to: '/dashboard', label: 'Dashboard' },
-  { to: '/analytics', label: 'Analytics' },
-  { to: '/wishlist', label: 'Wishlist' },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/analytics', label: 'Analytics', icon: BarChart3 },
+  { to: '/wishlist', label: 'Wishlist', icon: Heart },
 ] as const;
 
 interface AppHeaderProps {
@@ -27,22 +28,26 @@ export function AppHeader({ onLogout }: AppHeaderProps) {
           </Link>
 
           <nav className="hidden h-full items-center gap-6 md:flex" aria-label="Main">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    'flex h-full items-center border-b-2 px-1 text-sm font-medium transition-colors pt-1',
-                    isActive
-                      ? 'border-blue-600 text-blue-600'
-                      : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900',
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex h-full items-center border-b-2 px-1 text-sm font-medium transition-colors pt-1 gap-1.5',
+                      isActive
+                        ? 'border-blue-600 text-blue-600'
+                        : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900',
+                    )
+                  }
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
           </nav>
         </div>
 
