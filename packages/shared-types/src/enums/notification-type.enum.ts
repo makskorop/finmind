@@ -1,0 +1,7 @@
+export const NOTIFICATION_TYPES = {
+  WISHLIST_GOAL: 'WISHLIST_GOAL',
+  TRANSACTION_ALERT: 'TRANSACTION_ALERT',
+  SYSTEM: 'SYSTEM',
+} as const;
+
+export type NotificationType = (typeof NOTIFICATION_TYPES)[keyof typeof NOTIFICATION_TYPES];

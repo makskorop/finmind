@@ -9,6 +9,7 @@ import {
 import { RecurringExpense } from './recurring-expense.entity';
 import { Transaction } from './transaction.entity';
 import { WishlistItem } from './wishlist-item.entity';
+import { Notification } from './notification.entity';
 
 @Entity('users')
 export class User {
@@ -27,13 +28,13 @@ export class User {
   @Column()
   fullName: string;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, default: '0.00' })
+  @Column({ type: 'decimal', precision: 10, scale: 2, default: () => '0.00' })
   monthlyIncome: string;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, default: '0.00' })
+  @Column({ type: 'decimal', precision: 10, scale: 2, default: () => '0.00' })
   savingsGoal: string;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, default: '0.00' })
+  @Column({ type: 'decimal', precision: 10, scale: 2, default: () => '0.00' })
   hourlyRate: string;
 
   @CreateDateColumn({ type: 'timestamptz' })
@@ -50,4 +51,7 @@ export class User {
 
   @OneToMany(() => WishlistItem, (item) => item.user)
   wishlistItems: WishlistItem[];
+
+  @OneToMany(() => Notification, (notification) => notification.user)
+  notifications: Notification[];
 }

@@ -11,6 +11,7 @@ import { DashboardPage } from '@/features/dashboard/components/dashboard-page';
 import { OnboardingPage } from '@/features/onboarding/components/onboarding-page';
 import { ProfilePage } from '@/features/profile/components/profile-page';
 import { WishlistPage } from '@/features/wishlist/components/wishlist-page';
+import { NotificationsPage } from '@/pages/notifications.page';
 
 export function App() {
   return (
@@ -33,6 +34,7 @@ export function App() {
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/wishlist" element={<WishlistPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
           </Route>
         </Route>
       </Route>
